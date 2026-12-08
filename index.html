@@ -1,1 +1,113 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>INFINITY WAR</title>
+<style>
+*{box-sizing:border-box;touch-action:none}
+body{margin:0;background:#18251d;color:white;font-family:Arial;overflow:hidden}
+#game{height:100dvh;width:100vw;position:relative;background:
+linear-gradient(#607b62,#263e2c 65%,#17291d)}
+.top{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:start}
+.logo{font-weight:bold;color:#56dfff;text-shadow:0 0 8px blue}
+.map{width:90px;height:90px;border:2px solid white;background:#718a63;border-radius:8px;display:grid;place-items:center;font-size:12px}
+.info{background:#111a;padding:7px;border-radius:8px;font-size:12px}
+.center{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.player{font-size:65px;filter:drop-shadow(0 0 8px #fff)}
+.target{font-size:25px;color:#ffdb68}
+.bottom{position:absolute;bottom:12px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:end}
+.joy{width:125px;height:125px;border:2px solid #ffffff88;border-radius:50%;background:#ffffff20;display:grid;place-items:center}
+.knob{width:48px;height:48px;border-radius:50%;background:#ffffff88;border:2px solid white}
+.controls{display:grid;grid-template-columns:repeat(3,58px);gap:7px;justify-items:center;align-items:center}
+.btn{width:55px;height:55px;border-radius:50%;border:2px solid #ffffffaa;background:#202a2dcc;color:white;font-size:12px;font-weight:bold;display:grid;place-items:center}
+.fire{width:68px;height:68px;background:#b72b20;border-color:#ffb2a8;font-size:15px}
+.small{width:45px;height:45px}
+.bottomInfo{position:absolute;bottom:155px;left:40%;background:#111b;padding:8px;border-radius:8px;font-size:12px}
+#notice{position:absolute;top:32%;left:50%;transform:translateX(-50%);background:#111c;padding:9px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<div id="game">
+
+<div class="top">
+ <div class="info">
+  <div class="logo">⚡ INFINITY WAR</div>
+  <div>❤️ HP: <span id="hp">100</span></div>
+  <div>🏆 KILLS: 0</div>
+ </div>
+ <div class="map">🗺️ MAP<br>SAFE ZONE</div>
+</div>
+
+<div class="center">
+ <div class="target">⊕</div>
+ <div class="player">🪖</div>
+ <div>PLAYER</div>
+</div>
+
+<div class="bottomInfo">
+ 🔫 RIFLE &nbsp; | &nbsp; AMMO: 30/120
+</div>
+
+<div class="bottom">
+ <div>
+  <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+ </div>
+
+ <div class="controls">
+  <button class="btn small" onclick="act('Reload')">↻<br>RELOAD</button>
+  <button class="btn" onclick="act('Aim')">⊕<br>AIM</button>
+  <button class="btn fire" onclick="act('Fire')">🔥<br>FIRE</button>
+  <button class="btn small" onclick="act('Bag')">🎒<br>BAG</button>
+  <button class="btn" onclick="act('Jump')">⬆️<br>JUMP</button>
+  <button class="btn small" onclick="act('Crouch')">CROUCH</button>
+  <button class="btn small" onclick="act('Prone')">PRONE</button>
+  <button class="btn small" onclick="act('Run')">🏃<br>RUN</button>
+  <button class="btn small" onclick="act('Switch Gun')">🔫<br>GUN</button>
+ </div>
+</div>
+
+<div id="notice"></div>
+</div>
+
+<script>
+function act(name){
+ const n=document.getElementById("notice");
+ n.textContent=name+" selected";
+ n.style.display="block";
+ clearTimeout(window.msgTimer);
+ window.msgTimer=setTimeout(()=>n.style.display="none",1200);
+}
+
+const joy=document.getElementById("joy");
+const knob=document.getElementById("knob");
+let active=false;
+
+joy.addEventListener("pointerdown",e=>{
+ active=true;
+ joy.setPointerCapture(e.pointerId);
+ move(e);
+});
+joy.addEventListener("pointermove",e=>{
+ if(active)move(e);
+});
+function move(e){
+ const r=joy.getBoundingClientRect();
+ let x=e.clientX-r.left-r.width/2;
+ let y=e.clientY-r.top-r.height/2;
+ const d=Math.hypot(x,y);
+ const max=35;
+ if(d>max){x=x/d*max;y=y/d*max}
+ knob.style.transform=`translate(${x}px,${y}px)`;
+}
+function stop(){
+ active=false;
+ knob.style.transform="translate(0,0)";
+}
+joy.addEventListener("pointerup",stop);
+joy.addEventListener("pointercancel",stop);
+</script>
+</body>
+</html>
